@@ -1,11 +1,12 @@
 # 未支持存量设备型号
 
-| id | Board（Brand + Model + 中文别名） | SoC | IP Core | Support Date |
-|---|---|---|---|---|
-| 34 | Milk-V Jupiter2 NX | SpacemiT K3 | SpacemiT X100 + A100 | 2027 |
-| 35 | Banana Pi BPI-SM10（K3-CoM260 开发套件，BPI 自研载板） | SpacemiT K3 | SpacemiT X100 + A100 | 2027 |
-|   | Milk-V Mars CM | StarFive JH7110 |   | 2027 |
+目前可以考虑补充的设备清单（已经核验了目前京东或淘宝有可购链接):
+- R-Boards-Support ： https://docs.qq.com/sheet/DUFhHemxTQmNwSFpR?tab=oq6p5v
 
+todo:
+1. 先调研下目前有设备的设备是否可以纳入验收设备清单（设备、OS等是否存在使用难度，测试验收流程无障碍的）
+2. 补采目前可购买的设备作为验收对象（以后设备增量未知，2026增长放缓，目前开发板可采购的前提下可以多支持一些）
+3. 完善自动化测试工具、录制工具等工具，做好准备工作
 
 ---
 
