@@ -97,9 +97,14 @@ ruyi version
 - Fedora: https://packages.fedoraproject.org/pkgs/ruyi/ruyi/
 - AUR: https://aur.archlinux.org/packages/ruyi
 - archlinuxcn: https://github.com/archlinuxcn/repo/tree/master/archlinuxcn/ruyi
-- ruyisdk-overlay: https://github.com/ruyisdk/ruyisdk-overlay
+- Gentoo 非官方 ruyisdk-overlay: https://github.com/ruyisdk/ruyisdk-overlay  由ruyisdk团队维护
+  
 ## 未收录发行版的替代安装方式
 - **安装脚本（推荐）**：自动检测架构并从最近镜像下载最新稳定版至 `/usr/local/bin/ruyi`；
 - **预编译二进制**：从 GitHub Releases 或 ISCAS 镜像站下载 `amd64` / `arm64` / `riscv64` 之一，`chmod +x` 后放入 PATH；
 - **pip 安装**：`pipx install ruyi`，仅适用于 x86_64 与 arm64；riscv64 架构因部分 Python 依赖缺少预编译 wheel 可能构建失败，官方明确不推荐。
 同时建议在表格下方保留原文提示：发行版渠道版本可能滞后于上游发布，安装前确认仓库提供的版本，安装后执行 `ruyi version` 验证。
+
+
+---
+repology.org 可自查
