@@ -98,6 +98,7 @@ ruyi version
 - AUR: https://aur.archlinux.org/packages/ruyi
 - archlinuxcn: https://github.com/archlinuxcn/repo/tree/master/archlinuxcn/ruyi
 - Gentoo 非官方 ruyisdk-overlay: https://github.com/ruyisdk/ruyisdk-overlay  由ruyisdk团队维护
+- openRuyi：https://boat.openruyi.cn/creek/rva23/riscv64/ruyi-0.46.0-4.20.or.riscv64.rpm 
   
 ## 未收录发行版的替代安装方式
 - **安装脚本（推荐）**：自动检测架构并从最近镜像下载最新稳定版至 `/usr/local/bin/ruyi`；
