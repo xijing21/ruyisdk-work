@@ -101,68 +101,63 @@ RuyiSDK 20261216-dev
 对外合作口径示例：
 > 板卡预装支持：RuyiSDK 2026.12 及后续季度主线
 
-## 6 基线清单文件：ruyisdk-<版本号>.yaml
-每个正式顶层版本必须配套该基线文件，作为生态认证、预装、溯源的权威依据。
-参考字段：
-```yaml
-# ruyisdk-2026.12.yaml
-ruyisdk_version: "2026.12"
-release_type: "quarterly"
-release_date: "2026-12-XX"
-components:
-  ruyi-cli:
-    version: "x.y.z"
-    commit: "xxxxxxxxxxxxxxxxxxxx"
-  packages-index:
-    version: "..."
-    commit: "..."
-  gnu-ruyisdk:
-    version: "xxxx"
-    commit: "xxxxxxxxxxxxxxxxxxxx"
-  llvm-ruyisdk:
-    version: "xxxx"
-    commit: "xxxxxxxxxxxxxxxxxxxx"
-  qemu:
-    version: "xxxx"
-    commit: "xxxxxxxxxxxxxxxxxxxx"
-  vscode-extension：
-    version: "xxxx"
-    commit: "xxxxxxxxxxxxxxxxxxxx"
-  ide-vscode：
-    version: "xxxx"
-    commit: "xxxxxxxxxxxxxxxxxxxx"
-  ruyi-imager：
-    version: "xxxx"
-    commit: "xxxxxxxxxxxxxxxxxxxx"
-breaking_changes:
-  - "xxx 接口行为变更"
-  - "[ruyi-cli] 包安装子命令参数格式调整，旧脚本需要修改"
-  - "[gcc-riscv64] 默认目标 ABI 变更，原有二进制不能直接运行"
-  - "[packages-index] 板卡 manifest 字段废弃，自定义解析工具需要适配"
-notes:
-  - "推荐用户升级至后续季度主线"
-```
-
-## 7 命令行版本输出规范
-执行 `ruyi --version` 同时展示顶层套件版本 + 核心组件版本，示例：
-```
-RuyiSDK version: 2026.12
-ruyi-cli: 0.8.2
-packages-index:
-vscode-extension: 0.1.8
-ide-vscode: 1.0.0
-ruyi-imager: 1.1.0
-gnu-ruyisdk: 
-......
+## 6 BOM 基线清单方案
+选用 TOML 作为 BOM 格式，可读性强、适合机器解析；文件名：`ruyisdk-bom/2026.12.toml`
 
 ```
+# ruyisdk-bom/2026.12.toml
+schema = "ruyisdk-bom/v1"
 
-## 8 自动化校验规则
-可用于 CI、监控脚本、周报脚本校验版本合法性，正则参考：
-- 正式主线/补丁：`^v?\d{4}\.(0?[1-9]|1[0-2])(\.\d+)?(-(alpha|beta|rc)\d+)?$`
-- 内部快照：`^\d{8}-dev$`
+[release]
+product = "RuyiSDK"
+version = "2026.12"
+channel = "stable"
+released = "2026-12-29"
+git_tag = "v2026.12"
 
-## 9 配套落地要求
+[compatibility]
+# 可选：兼容性窗口，用于描述跨版本升级参考
+source_window = 3
+min_previous = "2026.09"
+
+[[components]]
+name = "ruyi"
+kind = "package-manager"
+version = "0.56.0"
+source = "https://github.com/ruyisdk/ruyi"
+tag = "0.56.0"
+commit = "xxxxxxxxxxxxxxxxxxxx"
+certified = true
+
+[[components]]
+name = "ruyisdk-vscode-extension"
+kind = "ide-plugin"
+version = "0.1.9"
+source = "https://github.com/ruyisdk/ruyisdk-vscode-extension"
+tag = "v0.1.9"
+commit = "xxxxxxxxxxxxxxxxxxxx"
+certified = true
+
+[[components]]
+name = "ruyi-imager"
+kind = "tool"
+version = "1.1.0"
+source = "https://github.com/ruyisdk/ruyi-imager"
+tag = "v1.1.0"
+commit = "xxxxxxxxxxxxxxxxxxxx"
+certified = true
+
+[[components]]
+name = "toolchain/gnu-ruyisdk"
+kind = "toolchain"
+version = "14.2.0"
+source = "https://github.com/RuyiSDK/riscv-gnu-toolchain"
+tag = "..."
+commit = "xxxxxxxxxxxxxxxxxxxx"
+certified = true
+```
+
+## 7 配套落地要求
 1. 对外文档、PPT、厂商协议、预装镜像统一使用 `RuyiSDK YYYY.MM` 口径；
 2. 交付包命名可对齐基线文件前缀，例如 `ruyisdk-2026.12.<文件类型>`；
 3. 发布物料清单：基线 yaml、变更说明、验证报告；
