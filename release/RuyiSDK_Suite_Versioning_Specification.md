@@ -1,5 +1,5 @@
 # RuyiSDK 版本规范文档
-> - 版本：V1.0
+> - 版本：V1.0.0
 > - 生效范围：RuyiSDK 顶层套件版本管理、发布、生态交付
 > - 说明：本规范定义 **RuyiSDK 顶层聚合版本**，不替代各个独立组件原生版本（ruyi CLI、GCC、LLVM、IDE 插件、板卡包等继续保留自有版本号,推荐使用语义版本号SemVer 独立演进）；
 
@@ -48,24 +48,24 @@ RuyiSDK 包含工具链、包管理器、IDE 插件、IDE等多个独立组件�
 RuyiSDK YYYY.MM[.P][-TAG]
 ```
 - `YYYY`：4 位完整年份
-- `MM`：月份，2位月份；季度主线固定在 03、06、09、12，示例：`2026.12`
+- `MM`：季度标识，2 位数字，取值为 `03` / `06` / `09` / `12`，分别对应 Q1 / Q2 / Q3 / Q4；示例：`2026.12`
 - `.P`：可选补丁段，正整数，`P ≥ 1`；仅用于同一主线内修复包
-- `-TAG`：可选预发布标记，支持 `-alphaN`、`-betaN`、`-rcN`；稳定主线不带 TAG
+- `-TAG`：可选预发布标记，支持 `-alphaN`、`-betaN`、`-rcN`，其中 N 补零为两位（如 `-rc02`、`-beta01`），以保证字符串排序与版本先后一致；稳定主线不带 TAG
 
 ### 3.2 版本示例
 | 版本 | 含义 |
 | ---- | ---- |
 | RuyiSDK 2026.12 | 2026 Q4 季度主线正式版 |
 | RuyiSDK 2026.12.1 | 2026.12 主线第一个补丁包 |
-| RuyiSDK 2026.12-rc2 | 2026.12 第二个发布候选版 |
-| RuyiSDK 2027.03-beta1 | 2027 Q1 主线 beta 测试版 |
+| RuyiSDK 2026.12-rc02 | 2026.12 第二个发布候选版 |
+| RuyiSDK 2027.03-beta01 | 2027 Q1 主线 beta 测试版 |
 
 ### 3.3 Git Tag 规范
 仓库标签统一使用小写 `v` 前缀，便于脚本识别：
 ```
 v2026.12
 v2026.12.1
-v2026.12-rc2
+v2026.12-rc02
 ```
 
 ### 3.4 内部快照版本
@@ -86,7 +86,7 @@ RuyiSDK 20261216-dev
 | ---- | ---- | ---- |
 | 补丁级变更 | 同一季度主线内：缺陷修复、安全补丁、小范围板卡适配微调；原则上不升级核心组件大版本、不引入破坏性变更 | 增加 `.P`，例如 `2026.12` → `2026.12.1` |
 | 主线级变更 | 季度主线迭代：可升级工具链基线、ruyi CLI 命令与接口行为、packages-index 索引仓的元数据格式与结构，允许存在不兼容行为；必须在发布说明明确列出破坏性变更、废弃项、兼容性变化等 | 推进到下一个季度月份版本，如 `2026.12` → `2027.03` |
-| 预发布变更 | 主线发布前验证流程 | 追加 `-alphaN` / `-betaN` / `-rcN`，转正时去掉 tag |
+| 预发布变更 | 主线发布前验证流程 | 追加 `-alphaN` / `-betaN` / `-rcN`（N 补零两位，如 `-rc02`），转正时去掉 TAG  |
 
 规则补充：
 1. 旧季度主线发布之后不再提供常规新功能补丁；补丁优先维护最新主线；
@@ -115,11 +115,6 @@ version = "2026.12"
 channel = "stable"
 released = "2026-12-29"
 git_tag = "v2026.12"
-
-[compatibility]
-# 可选：兼容性窗口，用于描述跨版本升级参考
-source_window = 3
-min_previous = "2026.09"
 
 [[components]]
 name = "ruyi"
@@ -156,6 +151,29 @@ source = "https://github.com/RuyiSDK/riscv-gnu-toolchain"
 tag = "..."
 commit = "xxxxxxxxxxxxxxxxxxxx"
 certified = true
+
+# 破坏性变更记录（无破坏性变更时省略本段）
+[[breaking_changes]]
+version = "2026.12"
+component = "ruyi"
+category = "cli-interface"
+summary = "ruyi pkg search 移除 --legacy 参数"
+migration = "改用 --format=legacy"
+
+[[breaking_changes]]
+version = "2026.12"
+component = "packages-index"
+category = "config-format"
+summary = "manifest 的 manifests 字段重命名为 packages"
+migration = "旧字段在 2026.09 主线仍可读取，2027.03 起移除"
+
+[[breaking_changes]]
+version = "2026.12"
+component = "toolchain/gnu-ruyisdk"
+category = "removal"
+summary = "停止提供 gnu-plct 0.20240324.0 二进制包"
+migration = "迁移到 gnu-plct 0.2026xxxx.0"
+
 ```
 
 ## 7 配套落地要求
