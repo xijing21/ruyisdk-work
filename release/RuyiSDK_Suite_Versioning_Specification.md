@@ -109,13 +109,11 @@ components:
   ruyi-imager：
     version: "xxxx"
     commit: "xxxxxxxxxxxxxxxxxxxx"
-supported_boards:
-  - name: "board-a"
-    status: "verified"
-  - name: "board-b"
-    status: "preview"
 breaking_changes:
   - "xxx 接口行为变更"
+  - "[ruyi-cli] 包安装子命令参数格式调整，旧脚本需要修改"
+  - "[gcc-riscv64] 默认目标 ABI 变更，原有二进制不能直接运行"
+  - "[packages-index] 板卡 manifest 字段废弃，自定义解析工具需要适配"
 notes:
   - "推荐用户升级至后续季度主线"
 ```
